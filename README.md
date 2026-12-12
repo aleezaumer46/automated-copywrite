@@ -9,7 +9,7 @@ A small Streamlit app I built to quickly draft marketing copy without staring at
 - Writes 3 variations tailored to LinkedIn, Instagram (with hashtags), or Email (with subject + body).
 - Lets you switch between 6 tones (`Professional`, `Friendly`, `Casual`, `Formal`, `Persuasive`, `Excited`) and tune `temperature` / `top_p`.
 - Includes a Dark/Light mode toggle, session history for your last 5 generations, 1-click clipboard copy, and TXT or PDF download (`fpdf2`).
-- Works even if you haven't set up a `.env` file yet — you can paste your `GROQ_API_KEY` straight into the sidebar, or click **Load Sample Product** to try the UI right away.
+- Works even if you haven't set up a `.env` file yet — you can paste your `GROQ_API_KEY` straight into the sidebar before generating copy.
 
 ## Files
 

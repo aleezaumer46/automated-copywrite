@@ -1,89 +1,90 @@
-# ✍️ AI Copywriter Pro
+# ✍️ AI Copywriter Pro (`automated-copywrite`)
 
-A Streamlit app that generates three platform-specific marketing copy variations with Groq's Qwen 3.8 27B model. Choose LinkedIn, Instagram, or Email, select a tone, and adjust the model's temperature and top-p settings.
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?style=flat-square&logo=python&logoColor=white)
+![Streamlit](https://img.shields.io/badge/Streamlit-App-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
+![Groq](https://img.shields.io/badge/Groq-LLM_Inference-F55036?style=flat-square)
+![Pytest](https://img.shields.io/badge/Tests-Pytest_Passing-22C55E?style=flat-square&logo=pytest&logoColor=white)
+
+A Streamlit generative AI application that creates three platform-tailored marketing copy variations for **LinkedIn**, **Instagram**, and **Email** using the **Groq API**, complete with Dark/Light mode, copy history, clipboard copy, and TXT/PDF export.
+
+---
+
+## 📸 Screenshot
+
+![AI Copywriter Pro Screenshot](images/demo.png)
 
 ---
 
 ## 🚀 Features
 
-- 🤖 AI-powered marketing copy generation
-- ⚡ Powered by Groq API + Qwen 3.8 27B
-- Support for multiple platforms:
-  - LinkedIn
-  - Instagram
-  - Email
-
-- Multiple writing tones:
-  - Professional
-  - Friendly
-  - Casual
-  - Formal
-  - Persuasive
-  - Excited
-
-- Adjustable AI creativity:
-  - Temperature control
-  - Top P control
-
-- 📋 One-click Copy to Clipboard
-- 📄 Download generated copy as TXT
-- 📑 Download generated copy as PDF
-- 📜 Copy History Management
-- 🌙 Dark/Light Theme Toggle
-- ✅ Input validation
-- ⏳ Loading spinner during AI generation
-- 🎉 Success notification after content generation
-
----
-
-## 🛠️ Technologies Used
-
-- Python
-- Streamlit
-- Groq API
-- Qwen 3.8 27B
-- Python-dotenv
-- FPDF
-- Streamlit Copy to Clipboard
+- **Multi-Platform Copywriting:** Generates 3 distinct variations tailored for LinkedIn, Instagram, or Email (with Subject & Body).
+- **6 Writing Tones:** Professional, Friendly, Casual, Formal, Persuasive, and Excited.
+- **Model & Creativity Controls:** Select between `llama-3.3-70b-versatile`, `llama-3.1-8b-instant`, and `qwen/qwen3-32b`, with adjustable Temperature and Top-P sliders.
+- **Sidebar API Key & Sample Preset:** Loads `GROQ_API_KEY` from `.env` or accepts a key directly in the sidebar, plus a 1-click sample product preset.
+- **Export & Productivity Tools:** One-click Copy to Clipboard, TXT download, PDF export (`fpdf2`), word/character counters, session copy history, and Dark/Light mode toggle.
 
 ---
 
 ## 📂 Project Structure
 
 ```text
-automated-copywriter/
-│
-├── app.py
-├── requirements.txt
-├── .env.example
-├── .gitignore
-└── README.md
+automated-copywrite/
+├── app.py               # Main Streamlit application & PDF/prompt helpers
+├── tests/
+│   └── test_app.py      # Unit tests for prompt, stats, and PDF generation
+├── images/
+│   └── demo.png         # Application UI screenshot
+├── pytest.ini           # Pytest configuration
+├── requirements.txt     # Python dependencies
+├── .env.example         # Environment variable template
+├── .gitignore           # Git ignore rules
+└── README.md            # Project documentation
 ```
 
-## Requirements
+---
 
-- Python 3.10 or newer
-- A Groq API key
+## ⚙️ Run Locally
 
-## Run locally
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/aleezaumer46/automated-copywrite.git
+   cd automated-copywrite
+   ```
 
-1. Clone the repository and open its directory.
-2. Create and activate a virtual environment:
+2. **Create and activate a virtual environment:**
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\Activate.ps1
+   ```
+   *(On macOS/Linux: `python3 -m venv .venv && source .venv/bin/activate`)*
 
-    ```powershell
-    py -m venv .venv
-    .venv\Scripts\Activate.ps1
-    ```
+3. **Install dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-  On macOS or Linux, use `python3 -m venv .venv` and `source .venv/bin/activate`.
+4. **Configure your Groq API key (optional — can also be entered in the sidebar):**
+   ```bash
+   copy .env.example .env
+   ```
+   Set `GROQ_API_KEY=your_groq_api_key_here` in `.env`.
 
-3. Install dependencies:
+5. **Run the app:**
+   ```bash
+   streamlit run app.py
+   ```
 
-    ```shell
-    python -m pip install -r requirements.txt
-    ```
+---
 
-4. Copy `.env.example` to `.env` and add your Groq API key to `GROQ_API_KEY`.
-5. Start the app with `python -m streamlit run app.py`.
+## 🧪 Running Tests
 
-Streamlit prints the local URL in the terminal. Keep `.env` private; it is excluded from Git.
+```bash
+pytest -v
+```
+
+---
+
+## 👩‍💻 Author
+
+**Aleeza Umer** — BSAI Student | AI & Machine Learning Enthusiast  
+GitHub: [@aleezaumer46](https://github.com/aleezaumer46)

@@ -1,0 +1,21 @@
+from app import build_marketing_prompt, build_pdf_bytes, compute_copy_stats
+
+
+def test_build_marketing_prompt_includes_context():
+    prompt = build_marketing_prompt("PulseFlow", "Automates workflows", "LinkedIn", "Professional")
+    assert "PulseFlow" in prompt
+    assert "Automates workflows" in prompt
+    assert "LinkedIn" in prompt
+    assert "Professional" in prompt
+
+
+def test_compute_copy_stats():
+    words, chars = compute_copy_stats("Launch smarter today")
+    assert words == 3
+    assert chars == 20
+
+
+def test_build_pdf_bytes_returns_valid_pdf():
+    pdf_data = build_pdf_bytes("Variation 1: Boost productivity with AI 🚀")
+    assert pdf_data.startswith(b"%PDF")
+    assert len(pdf_data) > 100

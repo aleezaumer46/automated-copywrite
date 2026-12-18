@@ -100,7 +100,7 @@ def build_pdf_bytes(text: str) -> bytes:
     pdf = FPDF()
     pdf.add_page()
     pdf.set_font("Helvetica", size=12)
-    safe_text = text.encode("latin-1", "ignore").decode("latin-1")
+    safe_text = text.encode("latin-1", "ignore").decode("latin-1").strip() or "Marketing copy"
     pdf.multi_cell(0, 10, safe_text)
     return bytes(pdf.output())
 
@@ -212,20 +212,23 @@ def main() -> None:
     st.divider()
 
     pdf_bytes = build_pdf_bytes(output)
-    st.download_button(
-        "📥 Download TXT",
-        data=output,
-        file_name="marketing_copy.txt",
-        mime="text/plain",
-        use_container_width=True,
-    )
-    st.download_button(
-        "📄 Download PDF",
-        data=pdf_bytes,
-        file_name="marketing_copy.pdf",
-        mime="application/pdf",
-        use_container_width=True,
-    )
+    dl_col1, dl_col2 = st.columns(2)
+    with dl_col1:
+        st.download_button(
+            "📥 Download TXT",
+            data=output,
+            file_name="marketing_copy.txt",
+            mime="text/plain",
+            use_container_width=True,
+        )
+    with dl_col2:
+        st.download_button(
+            "📄 Download PDF",
+            data=pdf_bytes,
+            file_name="marketing_copy.pdf",
+            mime="application/pdf",
+            use_container_width=True,
+        )
 
 
 if __name__ == "__main__":

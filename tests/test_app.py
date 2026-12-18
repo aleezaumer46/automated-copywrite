@@ -23,6 +23,11 @@ def test_build_pdf_bytes_returns_valid_pdf():
     assert len(pdf_data) > 100
 
 
+def test_build_pdf_bytes_handles_non_latin_text():
+    pdf_data = build_pdf_bytes("🚀✨")
+    assert pdf_data.startswith(b"%PDF")
+
+
 def test_streamlit_app_renders_and_validates_empty_inputs():
     at = AppTest.from_file("app.py").run(timeout=15)
     assert not at.exception
